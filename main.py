@@ -44,6 +44,8 @@ def validate(text):
     """Check length limits and required formula sections; raise ValueError otherwise."""
     if not 1 <= len(text) <= 1000:
         raise ValueError(f"entry length out of range: {len(text)}")
+    if text != text.strip():
+        raise ValueError("entry has leading or trailing whitespace")
     missing = [frag for frag in REQUIRED_FRAGMENTS if frag not in text]
     if missing:
         raise ValueError(f"entry missing required fragments: {missing}")
